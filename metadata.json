@@ -1,0 +1,6 @@
+{
+  "name": "Sahul Portfolio",
+  "description": "Professional software engineering and freelance portfolio website for Sahul, showcasing his dynamic project gallery, services, education, and skills with an interactive contact interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
