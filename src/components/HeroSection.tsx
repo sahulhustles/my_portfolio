@@ -74,6 +74,21 @@ export default function HeroSection() {
               >
                 <span>Get in Touch</span>
               </button>
+              <button
+                onClick={() => handleScrollTo("projects")}
+                className="w-full sm:w-auto text-center bg-white hover:bg-red-600 hover:text-white border border-gray-400 hover:border-red-600 transition duration-300 py-3.5 px-8 rounded-none text-[10px] uppercase tracking-widest font-bold text-[#111111] flex items-center justify-center cursor-pointer shadow-sm"
+              >
+                <span>View Projects</span>
+              </button>
+              <a
+                href={personalDetails.resumeUrl && personalDetails.resumeUrl !== "#" ? personalDetails.resumeUrl : personalDetails.github}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto text-center bg-red-50 hover:bg-red-600 hover:text-white border border-red-300 hover:border-red-600 text-red-700 transition duration-300 py-3.5 px-6 rounded-none text-[10px] uppercase tracking-widest font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-sm"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Resume / GitHub</span>
+              </a>
             </div>
 
           </div>

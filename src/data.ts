@@ -14,7 +14,7 @@ export const personalDetails = {
   location: "Coimbatore, Tamil Nadu",
   github: "https://github.com/sahulhustles",
   linkedin: "https://www.linkedin.com/in/sahul-hameed-83b2a3293a",
-  resumeUrl: "#", // Simulated download
+  resumeUrl: "https://github.com/sahulhustles",
 };
 
 export const skillsData: SkillGroup[] = [
