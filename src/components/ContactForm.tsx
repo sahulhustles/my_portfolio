@@ -89,7 +89,7 @@ export default function ContactForm() {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-red-600 font-bold block mb-2">
-            04 // Collaboration Brief
+            06 // Collaboration Brief
           </span>
           <h2 className="text-4xl sm:text-5xl font-serif italic tracking-tighter text-[#111111]">
             Initiate a <span className="not-italic font-sans font-black uppercase text-3xl sm:text-4xl">Collaboration Contract.</span>

@@ -23,6 +23,7 @@ export default function Navbar({ activeSection, setActiveSection }: NavbarProps)
     { label: "Home", id: "home" },
     { label: "About", id: "about" },
     { label: "Projects", id: "projects" },
+    { label: "Certifications", id: "certifications" },
     { label: "Services", id: "services" },
     { label: "Contact", id: "contact" }
   ];

@@ -55,3 +55,14 @@ export interface ContactMessage {
   message: string;
   timestamp: number;
 }
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date?: string;
+  category: string;
+  skills: string[];
+  credentialUrl?: string;
+  badgeType?: "gold" | "red" | "standard";
+}
+

@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import AboutSection from "./components/AboutSection";
 import ProjectsGallery from "./components/ProjectsGallery";
+import CertificationsSection from "./components/CertificationsSection";
 import ServicesSection from "./components/ServicesSection";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
@@ -17,7 +18,7 @@ export default function App() {
 
   // Track scroll positions with an IntersectionObserver to dynamically highlight the Navbar menu item
   useEffect(() => {
-    const sections = ["home", "about", "projects", "services", "contact"];
+    const sections = ["home", "about", "projects", "certifications", "services", "contact"];
     const observers: IntersectionObserver[] = [];
 
     const observerOptions = {
@@ -67,10 +68,13 @@ export default function App() {
         {/* 3. Live Project Sandbox (Dynamic gallery with filters and simulators) */}
         <ProjectsGallery />
 
-        {/* 4. Service offerings (Website Dev / Copywriting) */}
+        {/* 4. Verified Certifications Repository */}
+        <CertificationsSection />
+
+        {/* 5. Service offerings (Website Dev / Copywriting) */}
         <ServicesSection />
 
-        {/* 5. Contact Client submission card */}
+        {/* 6. Contact Client submission card */}
         <ContactForm />
       </main>
 

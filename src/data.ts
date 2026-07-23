@@ -1,4 +1,4 @@
-import { Project, Education, SkillGroup, Service } from "./types";
+import { Project, Education, SkillGroup, Service, Certification } from "./types";
 import resumePdf from "./CV/Resume.pdf";
 
 export const personalDetails = {
@@ -165,5 +165,42 @@ export const servicesData: Service[] = [
     ],
     iconName: "Code2",
     redirectUrl: "https://freelanceenquiry.vercel.app/web-development"
+  }
+];
+
+export const certificationsPortalUrl = "https://sahulhustles.github.io/sahul-s-certifications/";
+
+export const certificationsData: Certification[] = [
+  {
+    title: "Full-Stack Software Engineering & Java Architecture",
+    issuer: "Technical Certification Vault",
+    category: "Full-Stack & Backend",
+    skills: ["Java", "Spring Boot", "REST APIs", "SQL"],
+    credentialUrl: "https://sahulhustles.github.io/sahul-s-certifications/",
+    badgeType: "red"
+  },
+  {
+    title: "Low-Latency Systems & Redis Cache Engineering",
+    issuer: "Backend Performance Institute",
+    category: "System Design",
+    skills: ["Fastify", "Redis", "Node.js", "Performance"],
+    credentialUrl: "https://sahulhustles.github.io/sahul-s-certifications/",
+    badgeType: "gold"
+  },
+  {
+    title: "Python AI & LLM Application Accelerators",
+    issuer: "Applied AI Credentials",
+    category: "Artificial Intelligence",
+    skills: ["Python", "Streamlit", "Gemini API", "NLP"],
+    credentialUrl: "https://sahulhustles.github.io/sahul-s-certifications/",
+    badgeType: "standard"
+  },
+  {
+    title: "Modern React.js & Responsive Web Architecture",
+    issuer: "Frontend Developer Ecosystem",
+    category: "Frontend Development",
+    skills: ["React 19", "Next.js", "Tailwind CSS", "TypeScript"],
+    credentialUrl: "https://sahulhustles.github.io/sahul-s-certifications/",
+    badgeType: "standard"
   }
 ];
