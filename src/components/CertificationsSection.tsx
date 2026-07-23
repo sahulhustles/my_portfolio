@@ -28,10 +28,10 @@ export default function CertificationsSection() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-8 space-y-3">
               <h3 className="text-2xl sm:text-3xl font-serif italic font-bold tracking-tight text-white">
-                Sahul's Interactive Certifications Vault
+                Sahul's Certifications
               </h3>
               <p className="text-xs text-gray-300 max-w-2xl leading-relaxed font-light">
-                Browse through all original verified certificates, course credentials, tech event badges, and specialization documents hosted live on my GitHub Pages portal.
+                Browse through my original verified certificates, course credentials
               </p>
             </div>
 
