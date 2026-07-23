@@ -81,13 +81,14 @@ export default function HeroSection() {
                 <span>View Projects</span>
               </button>
               <a
-                href={personalDetails.resumeUrl && personalDetails.resumeUrl !== "#" ? personalDetails.resumeUrl : personalDetails.github}
+                href={personalDetails.resumeUrl}
+                download="Sahul_Hameed_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto text-center bg-red-50 hover:bg-red-600 hover:text-white border border-red-300 hover:border-red-600 text-red-700 transition duration-300 py-3.5 px-6 rounded-none text-[10px] uppercase tracking-widest font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Resume / GitHub</span>
+                <span>Resume</span>
               </a>
             </div>
 

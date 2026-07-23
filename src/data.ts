@@ -1,4 +1,5 @@
 import { Project, Education, SkillGroup, Service } from "./types";
+import resumePdf from "./CV/Resume.pdf";
 
 export const personalDetails = {
   name: "Sahul",
@@ -14,7 +15,7 @@ export const personalDetails = {
   location: "Coimbatore, Tamil Nadu",
   github: "https://github.com/sahulhustles",
   linkedin: "https://www.linkedin.com/in/sahul-hameed-83b2a3293a",
-  resumeUrl: "https://github.com/sahulhustles",
+  resumeUrl: resumePdf,
 };
 
 export const skillsData: SkillGroup[] = [
