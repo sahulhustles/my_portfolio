@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from "react";
+import LoadingScreen from "./components/LoadingScreen";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import AboutSection from "./components/AboutSection";
@@ -15,6 +16,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const [isLoading, setIsLoading] = useState(true);
 
   // Track scroll positions with an IntersectionObserver to dynamically highlight the Navbar menu item
   useEffect(() => {
@@ -51,6 +53,8 @@ export default function App() {
 
   return (
     <div className="bg-[#F5F2EB] min-h-screen text-[#111111] selection:bg-red-600 selection:text-white">
+      {/* 0. Initial System Boot Loading Screen */}
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       {/* Absolute top grid texture overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000009_1px,transparent_1px),linear-gradient(to_bottom,#00000009_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-10" />
 
