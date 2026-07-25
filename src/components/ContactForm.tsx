@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { Send, CheckCircle, Database, Trash2, Mail, MapPin, MessageSquare, Terminal } from "lucide-react";
+import React, { useState } from "react";
+import { Send, CheckCircle, Mail, MapPin, MessageSquare } from "lucide-react";
 import { personalDetails } from "../data";
-import { ContactMessage } from "../types";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -9,76 +8,40 @@ export default function ContactForm() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [messagesLog, setMessagesLog] = useState<ContactMessage[]>([]);
-  const [showDbLog, setShowDbLog] = useState(false);
 
-  // Fetch log from localStorage on load and on custom updates
-  useEffect(() => {
-    const handleSync = () => {
-      try {
-        const stored = localStorage.getItem("portfolio_messages");
-        if (stored) {
-          setMessagesLog(JSON.parse(stored));
-        } else {
-          setMessagesLog([]);
-        }
-      } catch (e) {
-        console.error("Local storage lookup failed", e);
-      }
-    };
-
-    handleSync();
-    
-    // Listen to standard storage sync & cross-component triggers
-    window.addEventListener("storage", handleSync);
-    return () => {
-      window.removeEventListener("storage", handleSync);
-    };
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
 
     setStatus("sending");
 
-    setTimeout(() => {
-      const newMessage: ContactMessage = {
-        id: "msg_" + Math.random().toString(36).substr(2, 9),
-        name,
-        email,
-        subject: subject || "No Subject Specified",
-        message,
-        timestamp: Date.now()
-      };
+    try {
+      const response = await fetch("https://formspree.io/f/mrenoagp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject: subject || "Portfolio Collaboration Enquiry",
+          message
+        })
+      });
 
-      try {
-        const updated = [newMessage, ...messagesLog];
-        setMessagesLog(updated);
-        localStorage.setItem("portfolio_messages", JSON.stringify(updated));
+      if (response.ok) {
         setStatus("success");
-        
         // Reset fields
         setName("");
         setEmail("");
         setSubject("");
         setMessage("");
-
-        // Auto-show local database log so the visitor can see their message is logged!
-        setShowDbLog(true);
-      } catch (e) {
+      } else {
         setStatus("error");
       }
-    }, 800);
-  };
-
-  const handleDeleteMessage = (id: string) => {
-    const updated = messagesLog.filter(m => m.id !== id);
-    setMessagesLog(updated);
-    try {
-      localStorage.setItem("portfolio_messages", JSON.stringify(updated));
     } catch (e) {
-      console.error(e);
+      setStatus("error");
     }
   };
 
@@ -101,7 +64,7 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          {/* Left Block: Traditional contact parameters info card */}
+          {/* Left Block: Direct contact details info card */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-gray-300 p-6 md:p-8 rounded-none shadow-sm space-y-8">
               <h3 className="text-[9px] uppercase font-bold tracking-widest text-gray-500 font-mono">
@@ -170,9 +133,9 @@ export default function ContactForm() {
                   <div className="w-12 h-12 bg-red-50 border border-red-200 text-red-600 rounded-full flex items-center justify-center mx-auto shadow-sm animate-bounce">
                     <CheckCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-serif italic text-[#111111] font-bold">Message Synced Successfully!</h3>
-                  <p className="text-xs text-gray-600 max-w-sm mx-auto leading-relaxed">
-                    Thank you. Your message has been routed and logged into the local client database. I'll get back to you shortly at {personalDetails.email}!
+                  <h3 className="text-xl font-serif italic text-[#111111] font-bold">Message Sent Successfully!</h3>
+                  <p className="text-xs text-gray-600 max-w-sm mx-auto leading-relaxed font-light">
+                    Thank you. Your message has been transmitted to my email inbox. I'll get back to you shortly at {personalDetails.email}!
                   </p>
                   <button 
                     onClick={() => setStatus("idle")}
@@ -183,6 +146,11 @@ export default function ContactForm() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {status === "error" && (
+                    <div className="bg-red-50 border border-red-200 text-red-700 p-3 text-xs font-mono mb-4">
+                      ✕ Transmission failed. Please try again or email directly to {personalDetails.email}.
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-[8px] text-gray-500 uppercase font-bold tracking-widest block mb-1 font-mono">Your Name *</label>
@@ -256,63 +224,6 @@ export default function ContactForm() {
               )}
 
             </div>
-
-            {/* Dynamic client-side messages browser drawer (simulated database) */}
-            {messagesLog.length > 0 && (
-              <div className="bg-white border border-black/10 rounded-none overflow-hidden shadow-sm">
-                <button
-                  onClick={() => setShowDbLog(!showDbLog)}
-                  className="w-full bg-[#F4F4F0] border-b border-black/10 p-4 flex items-center justify-between text-[10px] font-mono text-[#121212]/60 hover:text-black transition cursor-pointer font-bold uppercase tracking-wide"
-                >
-                  <span className="flex items-center text-black font-bold">
-                    <Database className="w-4 h-4 mr-2" /> Message Log (Observed JSON database: {messagesLog.length})
-                  </span>
-                  <span>{showDbLog ? "[- Check]" : "[+ Inspect]"}</span>
-                </button>
-
-                {showDbLog && (
-                  <div className="p-4 space-y-3 max-h-[220px] overflow-y-auto bg-[#F9F9F7] text-[10px] font-mono">
-                    {messagesLog.map((msg) => (
-                      <div 
-                        key={msg.id} 
-                        className="bg-white border border-black/10 rounded-none p-3 relative group"
-                      >
-                        <button
-                          onClick={() => handleDeleteMessage(msg.id)}
-                          className="absolute top-2 right-2 text-black/40 hover:text-black transition p-1"
-                          title="Purge record"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-
-                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-black/40 mb-1.5 leading-none text-[8px] uppercase tracking-wider font-mono">
-                          <span className="bg-[#E2E2DF] text-black px-1.5 py-0.5 rounded-none font-bold">ID: {msg.id}</span>
-                          <span>•</span>
-                          {msg.message.includes("[Website Development Enquiry]") ? (
-                            <span className="bg-red-100 text-red-800 px-1.5 py-0.5 rounded-none font-black text-[7px]">SERVICES // WEB DEV</span>
-                          ) : msg.message.includes("[SEO Content Writing Enquiry]") ? (
-                            <span className="bg-[#fce7f3] text-pink-800 px-1.5 py-0.5 rounded-none font-black text-[7px]">SERVICES // SEO BRIEF</span>
-                          ) : (
-                            <span className="bg-stone-200 text-stone-800 px-1.5 py-0.5 rounded-none font-black text-[7px]">GENERAL COLLAB BRIEF</span>
-                          )}
-                          <span>•</span>
-                          <span>{new Date(msg.timestamp).toLocaleTimeString()}</span>
-                        </div>
-
-                        <div className="space-y-1 mt-1.5 leading-normal text-left">
-                          <p><span className="text-black/55 font-bold">From:</span> <span className="text-black font-bold">{msg.name}</span> (<span className="text-black/70">{msg.email}</span>)</p>
-                          <p><span className="text-black/55 font-bold">Subject:</span> <span className="text-black font-black">{msg.subject}</span></p>
-                          <p className="whitespace-pre-wrap text-black/75 mt-2 border-l border-black/15 pl-2 leading-relaxed text-[11px] font-sans font-light">
-                            {msg.message}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
           </div>
 
         </div>

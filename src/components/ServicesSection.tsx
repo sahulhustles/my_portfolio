@@ -53,14 +53,13 @@ export default function ServicesSection() {
     setSeoKeywords("");
   };
 
-  const handleWebSubmit = (e: React.FormEvent) => {
+  const handleWebSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!webName || !webEmail || !webBrief) return;
 
     setStatus("sending");
 
-    setTimeout(() => {
-      const formattedMessage = `[Website Development Enquiry]
+    const formattedMessage = `[Website Development Enquiry]
 -----------------------------------------
 • Project Type: ${webProjectType}
 • Preferred Tech: ${webTechStack}
@@ -70,38 +69,53 @@ export default function ServicesSection() {
 • Brief Specs:
 ${webBrief}`;
 
-      const newMessage: ContactMessage = {
-        id: "enq_web_" + Math.random().toString(36).substring(2, 9),
-        name: webName,
-        email: webEmail,
-        subject: `Website Development Contract [${webProjectType}]`,
-        message: formattedMessage,
-        timestamp: Date.now()
-      };
+    try {
+      const response = await fetch("https://formspree.io/f/mrenoagp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: webName,
+          email: webEmail,
+          subject: `Website Development Contract [${webProjectType}]`,
+          message: formattedMessage
+        })
+      });
 
-      try {
+      if (response.ok) {
+        const newMessage: ContactMessage = {
+          id: "enq_web_" + Math.random().toString(36).substring(2, 9),
+          name: webName,
+          email: webEmail,
+          subject: `Website Development Contract [${webProjectType}]`,
+          message: formattedMessage,
+          timestamp: Date.now()
+        };
+
         const stored = localStorage.getItem("portfolio_messages");
         const existingLog: ContactMessage[] = stored ? JSON.parse(stored) : [];
         const updated = [newMessage, ...existingLog];
         localStorage.setItem("portfolio_messages", JSON.stringify(updated));
         
-        // Notify contact form listing to re-sync
         window.dispatchEvent(new Event("storage"));
         setStatus("success");
-      } catch (err) {
+      } else {
         setStatus("error");
       }
-    }, 850);
+    } catch (err) {
+      setStatus("error");
+    }
   };
 
-  const handleSeoSubmit = (e: React.FormEvent) => {
+  const handleSeoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!seoName || !seoEmail || !seoBrief) return;
 
     setStatus("sending");
 
-    setTimeout(() => {
-      const formattedMessage = `[SEO Content Writing Enquiry]
+    const formattedMessage = `[SEO Content Writing Enquiry]
 -----------------------------------------
 • Content Type: ${seoContentType}
 • Target Length: ${seoWordCount}
@@ -111,28 +125,44 @@ ${webBrief}`;
 • Content Guidelines:
 ${seoBrief}`;
 
-      const newMessage: ContactMessage = {
-        id: "enq_seo_" + Math.random().toString(36).substring(2, 9),
-        name: seoName,
-        email: seoEmail,
-        subject: `SEO Content Contract [${seoContentType}]`,
-        message: formattedMessage,
-        timestamp: Date.now()
-      };
+    try {
+      const response = await fetch("https://formspree.io/f/mrenoagp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: seoName,
+          email: seoEmail,
+          subject: `SEO Content Contract [${seoContentType}]`,
+          message: formattedMessage
+        })
+      });
 
-      try {
+      if (response.ok) {
+        const newMessage: ContactMessage = {
+          id: "enq_seo_" + Math.random().toString(36).substring(2, 9),
+          name: seoName,
+          email: seoEmail,
+          subject: `SEO Content Contract [${seoContentType}]`,
+          message: formattedMessage,
+          timestamp: Date.now()
+        };
+
         const stored = localStorage.getItem("portfolio_messages");
         const existingLog: ContactMessage[] = stored ? JSON.parse(stored) : [];
         const updated = [newMessage, ...existingLog];
         localStorage.setItem("portfolio_messages", JSON.stringify(updated));
 
-        // Notify contact form listing to re-sync
         window.dispatchEvent(new Event("storage"));
         setStatus("success");
-      } catch (err) {
+      } else {
         setStatus("error");
       }
-    }, 850);
+    } catch (err) {
+      setStatus("error");
+    }
   };
 
   return (
